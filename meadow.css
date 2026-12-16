@@ -1,0 +1,179 @@
+/* Bag A Soil: Meadow Rise footer (port of the React component's scoped styles). */
+.mrf-root {
+  --mrf-hero: clamp(440px, 62svh, 660px);
+  --mrf-ground: #12301f;
+  --mrf-ink: #12301f;
+  --mrf-sub: rgba(18, 48, 31, 0.72);
+  --mrf-pill: #0e8540;
+  --mrf-pill-ink: #ffffff;
+  --mrf-text: #ffffff;
+  --mrf-muted: #a9dcbc;
+  --mrf-line: rgba(255, 255, 255, 0.14);
+  --mrf-accent: #0e8540;
+  --mrf-max: 1240px;
+  position: relative; isolation: isolate;
+  display: flex; flex-direction: column;
+  width: 100%; min-height: 960px; overflow: hidden;
+  background: var(--mrf-ground); color: var(--mrf-text);
+  font-family: var(--body);
+}
+.mrf-root *, .mrf-root *::before, .mrf-root *::after { box-sizing: border-box; }
+.mrf-scene { position: absolute; inset: 0 0 auto 0; height: var(--mrf-hero); z-index: 0; pointer-events: none; }
+.mrf-scene canvas { display: block; width: 100%; height: 100%; max-width: none; }
+
+.mrf-hero {
+  position: relative; z-index: 2; height: var(--mrf-hero); flex: none;
+  display: flex; flex-direction: column; align-items: center;
+  padding: clamp(64px, 12%, 124px) 20px 0; text-align: center;
+  transform: translate3d(0, calc((1 - var(--mrf-k, 1)) * 56px), 0);
+}
+.mrf-h {
+  margin: 0; max-width: 16ch;
+  font-family: var(--display); font-weight: 700;
+  font-size: clamp(40px, 6.4vw, 96px); line-height: 1; letter-spacing: -0.045em;
+  color: var(--mrf-ink); text-wrap: balance;
+}
+.mrf-line { display: block; }
+.mrf-w { display: inline-block; overflow: hidden; padding: 0.04em 0.06em 0.16em; margin: -0.04em -0.06em -0.16em; vertical-align: top; }
+.mrf-wi {
+  display: inline-block;
+  transform: translate3d(0, 108%, 0) rotate(4deg); transform-origin: 0 100%;
+  transition: transform 1150ms cubic-bezier(.16, 1, .3, 1);
+  transition-delay: calc(var(--d, 0) * 1ms);
+}
+.mrf-acc .mrf-wi {
+  color: var(--mrf-accent);
+  transform: translate3d(-0.08em, 0, 0);
+  clip-path: inset(-20% 100% -30% -5%); filter: blur(6px); opacity: 0.2;
+  transition: clip-path 1400ms cubic-bezier(.65, 0, .25, 1), transform 1600ms cubic-bezier(.16, 1, .3, 1), filter 1100ms ease, opacity 900ms ease;
+  transition-delay: calc(var(--d, 0) * 1ms);
+}
+.mrf-in .mrf-wi { transform: none; }
+.mrf-in .mrf-acc .mrf-wi { clip-path: inset(-20% -10% -30% -5%); filter: blur(0); opacity: 1; }
+.mrf-sub { margin: clamp(16px, 2.2vw, 24px) 0 0; max-width: 44ch; font-size: clamp(15px, 1.2vw, 17px); line-height: 1.5; color: var(--mrf-sub); }
+
+.mrf-r {
+  opacity: 0; transform: translate3d(0, 14px, 0); filter: blur(4px);
+  transition: opacity 900ms ease, transform 1100ms cubic-bezier(.16, 1, .3, 1), filter 900ms ease;
+  transition-delay: calc(var(--d, 0) * 1ms);
+}
+.mrf-in .mrf-r { opacity: 1; transform: none; filter: blur(0); }
+
+.mrf-cta-wrap { margin-top: clamp(20px, 2.6vw, 30px); }
+.mrf-cta {
+  --mx: 0px; --my: 0px;
+  position: relative; display: inline-flex; align-items: center; gap: 12px;
+  height: 48px; padding: 0 8px 0 22px; border-radius: 999px;
+  background: var(--mrf-pill); color: var(--mrf-pill-ink);
+  font-size: 15px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; overflow: hidden;
+  box-shadow: 0 10px 30px -12px rgba(18, 48, 31, 0.45);
+  transform: translate3d(var(--mx), var(--my), 0);
+  transition: transform 500ms cubic-bezier(.2, .9, .3, 1.2), color 450ms ease;
+}
+.mrf-cta::before {
+  content: ""; position: absolute; left: var(--fx, 50%); top: var(--fy, 50%);
+  width: 300px; height: 300px; margin: -150px 0 0 -150px; border-radius: 50%;
+  background: var(--mrf-ground); transform: scale(0);
+  transition: transform 650ms cubic-bezier(.16, 1, .3, 1);
+}
+.mrf-cta > * { position: relative; }
+.mrf-cta-arrow {
+  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--white); color: var(--mrf-pill); overflow: hidden;
+}
+.mrf-cta-arrow svg { grid-area: 1 / 1; transition: transform 520ms cubic-bezier(.65, 0, .25, 1); }
+.mrf-cta-arrow .mrf-a2 { transform: translate(-150%, 150%); }
+.mrf-cta:hover::before, .mrf-cta:focus-visible::before { transform: scale(1); }
+.mrf-cta:hover .mrf-cta-arrow, .mrf-cta:focus-visible .mrf-cta-arrow { color: var(--mrf-ground); }
+.mrf-cta:hover .mrf-a1, .mrf-cta:focus-visible .mrf-a1 { transform: translate(150%, -150%); }
+.mrf-cta:hover .mrf-a2, .mrf-cta:focus-visible .mrf-a2 { transform: none; }
+.mrf-cta:focus-visible { outline: 2px solid var(--mrf-ink); outline-offset: 3px; }
+
+.mrf-body { position: relative; z-index: 1; flex: 1 0 auto; display: flex; flex-direction: column; }
+.mrf-botany {
+  position: absolute; left: 50%; bottom: 0; width: max(100%, 1100px); height: 92%;
+  transform: translateX(-50%); max-width: none;
+  color: var(--mrf-text); opacity: 0.09; pointer-events: none; z-index: 0;
+}
+.mrf-stem { transform-box: view-box; animation: mrf-sway 9s ease-in-out infinite alternate; animation-delay: calc(var(--sd, 0) * -1s); }
+@keyframes mrf-sway { from { transform: rotate(-0.9deg); } to { transform: rotate(1.1deg); } }
+.mrf-draw {
+  fill: none; stroke: currentColor; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  transition: stroke-dashoffset 2400ms cubic-bezier(.45, 0, .2, 1); transition-delay: calc(var(--d, 0) * 1ms);
+}
+.mrf-botany .mrf-draw { vector-effect: non-scaling-stroke; stroke-width: 1.15; }
+.mrf-in .mrf-draw { stroke-dashoffset: 0; }
+
+.mrf-wrap {
+  position: relative; z-index: 1; width: 100%; max-width: var(--max); margin: 0 auto;
+  padding: clamp(28px, 4vw, 52px) var(--pad) 26px;
+  display: flex; flex: 1 0 auto; flex-direction: column;
+}
+.mrf-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px; }
+@media (min-width: 860px) { .mrf-grid { grid-template-columns: minmax(260px, 1.1fr) minmax(0, 1.9fr); gap: 56px; } }
+.mrf-brand { max-width: 360px; }
+.mrf-logo { display: inline-flex; align-items: center; gap: 12px; color: var(--mrf-text); text-decoration: none; font-family: var(--display); font-size: 22px; font-weight: 700; letter-spacing: -0.03em; }
+.mrf-logo__mark { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--white); }
+.mrf-logo__mark img { width: 32px; height: auto; }
+.mrf-logo:focus-visible { outline: 2px solid var(--mrf-text); outline-offset: 4px; }
+.mrf-tag { margin: 18px 0 0; font-size: 15px; line-height: 1.55; color: var(--mrf-muted); max-width: 32ch; }
+
+.mrf-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; }
+@media (min-width: 640px) { .mrf-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.mrf-col h3 { margin: 0 0 18px; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; color: var(--mrf-text); }
+.mrf-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.mrf-link {
+  position: relative; display: inline-flex; align-items: center;
+  font-size: 15px; line-height: 1.35; color: var(--mrf-muted); text-decoration: none;
+  transition: color 350ms ease, transform 500ms cubic-bezier(.16, 1, .3, 1);
+}
+.mrf-link::before {
+  content: ""; position: absolute; left: -13px; top: 50%; width: 6px; height: 6px; margin-top: -3px;
+  border-radius: 6px 0; background: var(--mrf-text); opacity: 0; transform: scale(0.2) rotate(-45deg);
+  transition: opacity 300ms ease, transform 500ms cubic-bezier(.16, 1, .3, 1);
+}
+.mrf-link:hover, .mrf-link:focus-visible { color: var(--mrf-text); transform: translateX(8px); }
+.mrf-link:hover::before, .mrf-link:focus-visible::before { opacity: 1; transform: none; }
+.mrf-link:focus-visible { outline: 2px solid var(--mrf-text); outline-offset: 3px; }
+
+.mrf-bottom {
+  position: relative; margin-top: auto; padding-top: 22px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;
+  font-size: 13px; color: var(--mrf-muted);
+}
+.mrf-rule {
+  position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--mrf-line);
+  transform: scaleX(0); transform-origin: 0 50%;
+  transition: transform 1800ms cubic-bezier(.65, 0, .25, 1) 1500ms;
+}
+.mrf-in .mrf-rule { transform: none; }
+.mrf-bottom p { margin: 0; }
+.mrf-spacer { flex: 1 0 clamp(48px, 9vw, 120px); }
+
+@media (max-width: 640px) {
+  .mrf-root { min-height: 0; }
+  .mrf-cols { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mrf-hero { transform: none; }
+  .mrf-wi, .mrf-acc .mrf-wi, .mrf-r, .mrf-draw, .mrf-rule, .mrf-cta, .mrf-link { transition: none !important; }
+  .mrf-stem { animation: none; }
+}
+
+/* Footer title: the "Let's make your bags" leaf-lettering video, background keyed out live */
+.mrf-root { --mrf-hero: clamp(560px, 80svh, 820px); }
+.mrf-hero { padding-top: clamp(48px, 7%, 88px); }
+.mrf-title { margin: 0; width: min(760px, 92vw); aspect-ratio: 16 / 9; position: relative; }
+.mrf-art { display: block; width: 100%; height: 100%; }
+.mrf-art-src { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.mrf-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.mrf-hero .mrf-sub { margin-top: 4px; }
+@media (max-width: 640px) { .mrf-root { --mrf-hero: clamp(520px, 78svh, 680px); } }
+.mrf-hero .mrf-sub { color: var(--mrf-ink); font-weight: 500; }
+
+/* The title band sizes to its content, leaving room below for the hills, so the art, the line and
+   the button always sit in the pale sky and never run into the links. */
+.mrf-hero { height: auto; padding: clamp(96px, 8.5vw, 140px) 20px clamp(230px, 19vw, 320px); }
+.mrf-title { width: min(680px, 90vw); }
+@media (max-width: 640px) { .mrf-hero { padding: 84px 16px 220px; } }

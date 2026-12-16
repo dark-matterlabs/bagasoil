@@ -1,0 +1,15 @@
+# Working files, not part of the website
+_source/
+CONTENT-BRIEF.md
+.claude/
+.wrangler/
+
+# Large source videos the page doesn't use
+assets/video/hero-src.mp4
+assets/video/printing.mp4
+
+# First versions of these photos had wrong names or a wrong certificate number (the -2 files replace them)
+assets/img/bags/sri-kanya-inn.webp
+assets/img/bags/collection.webp
+assets/img/bags/best-look.webp
+assets/img/bags/7th-heaven.webp
